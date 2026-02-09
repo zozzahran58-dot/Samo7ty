@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>❤️ Valentine ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* القلوب */
+.heart {
+    position: fixed;
+    top: -10px;
+    color: rgba(255,255,255,0.4);
+    animation: fall linear infinite;
+    font-size: 20px;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh);
+    }
+}
+
+.container {
+    padding: 25px;
+}
+
+input, button, textarea {
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 8px;
+    border: none;
+    width: 90%;
+    max-width: 400px;
+}
+
+button {
+    background: #ff2d55;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.hidden {
+    display: none;
+}
+
+.media-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.media-grid img {
+    width: 100%;
+    border-radius: 15px;
+}
+
+iframe {
+    margin-top: 15px;
+    border-radius: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- صفحة الباسورد -->
+<div class="container" id="login">
+    <h1>💖 Welcome My Love 💖</h1>
+    <p>اكتب كلمة السر ❤️</p>
+    <input type="password" id="password" placeholder="كلمة السر">
+    <br>
+    <button onclick="checkPassword()">دخول</button>
+    <p id="error"></p>
+</div>
+
+<!-- المحتوى -->
+<div class="container hidden" id="content">
+    <h1>💘 عيد حب سعيد 💘</h1>
+
+    <!-- الصور -->
+    <h3>📸 صورنا</h3>
+    <input type="file" accept="image/*" multiple onchange="loadImages(event)">
+    <div class="media-grid" id="imageBox"></div>
+
+    <!-- اليوتيوب -->
+    <h3>🎶 أغنيتنا</h3>
+    <input type="text" id="ytLink" placeholder="حط لينك يوتيوب">
+    <button onclick="loadYouTube()">تشغيل</button>
+    <div id="ytBox"></div>
+</div>
+
+<script>
+/* الباسورد */
+const correctPassword = "25/4";
+
+function checkPassword() {
+    const pass = document.getElementById("password").value;
+    if (pass === correctPassword) {
+        document.getElementById("login").classList.add("hidden");
+        document.getElementById("content").classList.remove("hidden");
+    } else {
+        document.getElementById("error").innerText = "كلمة السر غلط 💔";
+    }
+}
+
+/* الصور */
+function loadImages(event) {
+    const box = document.getElementById("imageBox");
+    box.innerHTML = "";
+    const files = event.target.files;
+
+    for (let i = 0; i < Math.min(files.length, 4); i++) {
+        const img = document.createElement("img");
+        img.src = URL.createObjectURL(files[i]);
+        box.appendChild(img);
+    }
+}
+
+/* يوتيوب */
+function loadYouTube() {
+    const link = document.getElementById("ytLink").value;
+    const id = link.split("v=")[1]?.split("&")[0];
+    if (!id) return;
+
+    document.getElementById("ytBox").innerHTML =
+        `<iframe width="300" height="170"
+        src="https://www.youtube.com/embed/${id}"
+        allowfullscreen></iframe>`;
+}
+
+/* القلوب */
+for (let i = 0; i < 8; i++) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (6 + Math.random() * 4) + "s";
+    document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
